@@ -28,7 +28,7 @@ is identifiable later:
 
 ```bash
 # one time, any machine — pin a tag or full commit SHA
-git clone --branch v0.5.0 --depth 1 https://github.com/<your-org>/dependency-hygiene.git ~/.opencode/dependency-hygiene
+git clone --branch v0.5.1 --depth 1 https://github.com/<your-org>/dependency-hygiene.git ~/.opencode/dependency-hygiene
 # (Node 20+ required; nothing to install)
 # update deliberately: git fetch --tags && git checkout vX.Y.Z
 ```
@@ -232,20 +232,20 @@ summary, frozen deploy job) is `examples/deps.yml`; ownership for
   with: { fetch-depth: 0 }   # scope=new needs the baseline
 - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
   with: { node-version: 24 }
-- run: git clone --branch v0.5.0 --depth 1 https://github.com/<your-org>/dependency-hygiene.git $HOME/dependency-hygiene
+- run: git clone --branch v0.5.1 --depth 1 https://github.com/<your-org>/dependency-hygiene.git $HOME/dependency-hygiene
 - run: node $HOME/dependency-hygiene/scripts/imgcheck.mjs . \
         --policy $HOME/dependency-hygiene/policy/example.deps-policy.json --fail
 - run: node $HOME/dependency-hygiene/scripts/depcheck.mjs . \
         --approved=approved.json
 ```
 
-> **Pin the tool; don't track `main`.** Bump `v0.5.0` deliberately — Dependabot
+> **Pin the tool; don't track `main`.** Bump `v0.5.1` deliberately — Dependabot
 > updates the action SHAs but not this shell pin. Verify the release checksums
 > before running the scripts:
 >
 > ```bash
 > curl -fsSLo /tmp/dh-SHA256SUMS \
->   https://github.com/<your-org>/dependency-hygiene/releases/download/v0.5.0/SHA256SUMS
+>   https://github.com/<your-org>/dependency-hygiene/releases/download/v0.5.1/SHA256SUMS
 > (cd "$HOME/dependency-hygiene" && sha256sum -c /tmp/dh-SHA256SUMS)
 > ```
 >

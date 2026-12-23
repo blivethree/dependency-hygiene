@@ -92,7 +92,7 @@ run, with an audit trail.
   approval record outside git (the repo history is the audit trail).
 - `npm test` — 54 tests, still stdlib only and offline.
 
-## Phase 7 — GitHub Actions pin policy (DONE, v0.5.0)
+## Phase 7 — GitHub Actions pin policy (DONE, v0.5.1)
 
 - `scripts/ghacheck.mjs` — enforces full commit SHA pins for GitHub Actions,
   flags floating/uncommented refs, and blocks SHA pins behind the latest major.
