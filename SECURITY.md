@@ -4,7 +4,7 @@
 
 | Version | Supported |
 |---|---|
-| `v0.4.x` | Yes |
+| `v0.5.x` | Yes |
 | Older tags | No |
 
 Pin a supported release tag or a full commit SHA. Do not track `main` in CI.
@@ -33,8 +33,8 @@ We will publish a GitHub security advisory once a fix is available.
 This repository is a security control that other repositories clone and
 execute in CI. Reports are in scope when they affect:
 
-- `scripts/depcheck.mjs` or `scripts/imgcheck.mjs` (gate bypass, fail-open
-  behaviour, command injection, unsafe file handling),
+- `scripts/depcheck.mjs`, `scripts/imgcheck.mjs`, or `scripts/ghacheck.mjs`
+  (gate bypass, fail-open behaviour, command injection, unsafe file handling),
 - shipped policy or denial-list defaults in `policy/`,
 - approval-record validation or the frozen deploy gate,
 - release or tag integrity for this repository.

@@ -28,7 +28,7 @@ permissions:
 env:
   DHH: ${{ github.workspace }}/.dependency-hygiene
   # Pin a release tag or full commit SHA; bump deliberately. Do not track main.
-  DH_VERSION: v0.4.0
+  DH_VERSION: v0.5.0
   # PRs: compare against the target-branch commit (a PR checkout is the merge
   # commit, so HEAD would already contain the change). Push/manual: HEAD.
   BASELINE: ${{ github.event.pull_request.base.sha || 'HEAD' }}
@@ -42,7 +42,7 @@ jobs:
         with:
           fetch-depth: 0 # scope=new needs the base-branch manifests
 
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
 
@@ -83,7 +83,7 @@ jobs:
         with:
           fetch-depth: 0
 
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
 
