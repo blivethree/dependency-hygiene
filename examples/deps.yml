@@ -28,7 +28,7 @@ permissions:
 env:
   DHH: ${{ github.workspace }}/.dependency-hygiene
   # Pin a release tag or full commit SHA; bump deliberately. Do not track main.
-  DH_VERSION: v0.5.0
+  DH_VERSION: v0.5.1
   # PRs: compare against the target-branch commit (a PR checkout is the merge
   # commit, so HEAD would already contain the change). Push/manual: HEAD.
   BASELINE: ${{ github.event.pull_request.base.sha || 'HEAD' }}

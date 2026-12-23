@@ -384,7 +384,7 @@ test("e2e: --json reports denylist size and machine-readable rows", async () => 
     assert.equal(code, 1);
     const out = JSON.parse(stdout);
     assert.ok(out.compromisedEntries >= 1);
-    assert.equal(out.version, "0.5.0");
+    assert.equal(out.version, "0.5.1");
     assert.equal(out.rows[0].status, "COMPROMISED");
   } finally { await stub.close(); }
 });
