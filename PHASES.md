@@ -92,6 +92,15 @@ run, with an audit trail.
   approval record outside git (the repo history is the audit trail).
 - `npm test` — 54 tests, still stdlib only and offline.
 
+## Phase 7 — GitHub Actions pin policy (DONE, v0.5.0)
+
+- `scripts/ghacheck.mjs` — enforces full commit SHA pins for GitHub Actions,
+  flags floating/uncommented refs, and blocks SHA pins behind the latest major.
+- `depcheck` — adds `MISSING_RELEASE` for pins with no installable PyPI artifact
+  and `--suggest` for reviewable version-bump diffs.
+- Refreshed the pinned Python requirements in `tmp-requirements.txt` to
+  cooldown-safe versions; `actions/setup-node` bumped to `v7.2.0`.
+
 ## Why a repo (not a single script)
 
 So every machine you code on gets the *same* version: `git pull` and you're
